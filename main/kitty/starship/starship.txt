@@ -1,5 +1,5 @@
-nano ~/.config/starship.toml
 format = "$os$directory$git_branch$character"
+right_format = "$status$cmd_duration$time"
 
 [os]
 disabled = false
@@ -16,7 +16,7 @@ truncation_length = 3
 truncate_to_repo = false
 
 [directory.substitutions]
-"Documents" = " "
+"Documents" = " "
 "Downloads" = " "
 "Music" = " "
 "Pictures" = " "
@@ -24,12 +24,32 @@ truncate_to_repo = false
 "Desktop" = " "
 "Trash" = " "
 ".local/share/Trash" = " "
+"Projects" = " "
+"tools" = " "
+"banners" = " "
+"iso files" = " "
+"github" = "󰊤"
 
 [git_branch]
-symbol = " "
+symbol = " "
 style = "bright-black"
 format = "[$symbol$branch]($style) "
 
 [character]
 success_symbol = "[❯](bold #89dceb)"
 error_symbol = "[❯](bold #f38ba8)"
+
+[status]
+disabled = false
+symbol = "✓"
+success_symbol = "✓"
+format = '[$symbol]($style)'
+
+[cmd_duration]
+min_time = 1000
+format = '[⏳ $duration]($style)'
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+format = '[$time]($style)'
